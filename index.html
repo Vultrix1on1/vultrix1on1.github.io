@@ -126,7 +126,7 @@
 .furnace-types{margin-top:40px}.furnace-types h3{font:800 24px/1.2 Manrope,Arial,sans-serif;margin:0 0 17px}
 .type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .type-grid article{background:#fff;border:1px solid var(--line);padding:24px}.type-grid h4{font:800 17px/1.35 Manrope,Arial,sans-serif;margin:0 0 8px}.type-grid p{font-size:14px;color:var(--muted);margin:0}
-.media-section{background:#f5f6f6}.media-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.media-section{background:#f5f6f6}.media-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:840px;margin:0 auto}
 .media-video,.media-photo{margin:0;background:#fff;border:1px solid var(--line);overflow:hidden}
 .media-video video,.media-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#101923}.media-video video{object-fit:contain}
 .media-video figcaption,.media-photo figcaption{padding:16px 20px;color:var(--muted);font-size:14px}
@@ -242,14 +242,10 @@
   </div>
 </section>
 <section class="section media-section" id="industrial-media"><div class="inner">
-<div class="section-head"><div><div class="section-kicker">INDUSTRIAL APPLICATIONS / VISUAL GALLERY</div><h2>Engineering in real industrial environments.</h2></div><p>Explore examples of thermal processing, furnace discharge and material handling environments relevant to our engineering discussions.</p></div>
+<div class="section-head"><div><div class="section-kicker">INDUSTRIAL APPLICATIONS / VISUAL GALLERY</div><h2>Engineering in real industrial environments.</h2></div><p>Explore an example of a furnace thermal processing environment relevant to our engineering discussions.</p></div>
 <div class="media-layout">
-<figure class="media-video"><video id="vg-application-video" controls playsinline webkit-playsinline preload="metadata" poster="afternoon-assets/furnace-poster.webp" aria-label="Illustrative furnace and material handling video"><source src="afternoon-assets/furnace-application.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/Vultrix1on1/vultrix1on1.github.io/main/afternoon-assets/furnace-application.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption><strong>Furnace and hot material handling</strong>Industrial application video. Tap the play icon to watch.<br><a href="afternoon-assets/furnace-application.mp4" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Open video separately ↗</a><div id="vg-video-status" role="status" aria-live="polite"></div></figcaption></figure>
-<div class="media-stack">
 <figure class="media-photo"><img loading="lazy" src="afternoon-assets/furnace-poster.webp" alt="Heated steel slab in an industrial furnace"><figcaption><strong>Furnace thermal processing</strong>Heated material in a furnace environment.</figcaption></figure>
-<figure class="media-photo"><img loading="lazy" src="afternoon-assets/furnace-discharge.webp" alt="Furnace discharge and roller table"><figcaption><strong>Furnace discharge</strong>Roller table and material transfer.</figcaption></figure>
-<figure class="media-photo"><img loading="lazy" src="afternoon-assets/slab-handling.webp" alt="Heated slab and mechanical handling systems"><figcaption><strong>Slab handling</strong>Hot material transfer systems.</figcaption></figure>
-</div></div><p class="media-disclosure">Illustrative industrial application visuals only.</p>
+</div><p class="media-disclosure">Illustrative industrial application visuals only.</p>
 </div></section>
 <section class="section process" id="approach"><div class="inner">
   <div class="section-kicker">HOW WE WORK</div><h2 class="display-title">A clear route from requirement to solution.</h2>
@@ -331,19 +327,4 @@ document.querySelectorAll('a[data-service]').forEach(function(link){
   });
 });
 </script>
-<script>
-(function(){
- const v=document.getElementById('vg-application-video'),status=document.getElementById('vg-video-status');
- let fallback=false;
- v.addEventListener('error',async function(){
-  if(fallback){status.textContent='Video could not be loaded. Try opening it separately.';return;}
-  fallback=true;status.textContent='Loading backup video…';
-  try{
-   const paths=Array.from({length:14},(_,i)=>'afternoon-assets/furnace-video-'+String(i).padStart(2,'0')+'.bin');
-   const parts=await Promise.all(paths.map(async p=>{let r=await fetch(p);if(!r.ok)throw Error('Missing asset');return r.arrayBuffer();}));
-   if(parts.reduce((n,x)=>n+x.byteLength,0)!==7965866)throw Error('Incomplete video');
-   v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));v.load();status.textContent='Video ready. Tap play.';
-  }catch(e){status.textContent='Video could not be loaded. Try opening it separately.';}
- });
-})();
-</script></body></html>
+</body></html>
