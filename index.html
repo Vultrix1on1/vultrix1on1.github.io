@@ -149,6 +149,9 @@
 </style>
 
 <style id="responsive-slab-hero">.hero .hero-media{background-size:cover;background-repeat:no-repeat;background-position:65% 50%;transform:none;animation:none}@media(max-width:800px){.hero .hero-media{background-position:72% 50%}.hero .hero-shade{background:linear-gradient(90deg,rgba(6,15,24,.88),rgba(6,15,24,.50) 70%,rgba(6,15,24,.20)),linear-gradient(0deg,rgba(5,12,18,.65),transparent 60%)}}</style>
+<style id="vg-privacy-ui">
+.vg-footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.vg-footer-links a,.vg-footer-links button{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}.vg-cookie-banner[hidden]{display:none!important}.vg-cookie-banner{position:fixed;z-index:1000;right:20px;bottom:20px;width:min(420px,calc(100% - 40px));max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:#101923;border:1px solid #dce1e5;border-radius:8px;box-shadow:0 10px 44px #10192335;padding:20px;font-size:14px;line-height:1.5}.vg-cookie-banner h2{margin:0 0 6px;font:800 18px/1.35 Manrope,Arial,sans-serif}.vg-cookie-banner p{margin:0 0 12px}.vg-cookie-banner a{color:#1b61b3;text-decoration:underline}.vg-cookie-actions{display:flex;gap:10px}.vg-cookie-actions button{flex:1;background:#1b61b3;color:#fff;border:1px solid #1b61b3;border-radius:4px;padding:10px 8px;font:700 13px/1.4 Manrope,Arial,sans-serif}.vg-cookie-actions button:focus-visible,.vg-footer-links button:focus-visible{outline:3px solid #48a2e5;outline-offset:3px}@media(max-width:800px){.vg-cookie-banner{bottom:76px;right:12px;width:calc(100% - 24px);max-height:calc(100dvh - 100px)}.footer-bottom{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 
@@ -308,7 +311,7 @@
 </main>
 <footer class="site-footer"><div class="inner">
 <div class="footer-flex"><div><img class="footer-logo" src="assets/vultrix-global-official.webp" alt="Vultrix Global"><p style="font-size:12px;letter-spacing:.15em;color:#9bb2c6">ENGINEERING &amp; INDUSTRIAL SOLUTIONS</p></div><div class="footer-text">Industrial furnace, combustion and mechanical engineering solutions. Supporting technical requirements and partner-coordinated project execution in India and internationally. </div></div>
-<div class="footer-bottom"><span>© <span id="year"></span> Vultrix Global. All rights reserved.</span></div>
+<div class="footer-bottom"><span>© <span id="year"></span> Vultrix Global. All rights reserved.</span><div class="vg-footer-links"><a href="/privacy.html">Privacy Policy</a><button type="button" id="vg-cookie-settings" aria-controls="vg-cookie-banner" aria-expanded="false">Cookie preferences</button></div></div>
 </div></footer>
 <div class="mobile-quick"><a href="https://wa.me/919920342119?text=Hello%20Vultrix%20Global%2C%20I%20would%20like%20to%20discuss%20an%20industrial%20requirement." target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#contact">Start an Enquiry</a></div>
 <script>
@@ -316,7 +319,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 var btn=document.querySelector(".menu-btn");var nav=document.querySelector(".navigation");btn.addEventListener("click",function(){var open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");});});
 function enquiryData(){return{name:document.getElementById("person").value.trim(),company:document.getElementById("company").value.trim(),email:document.getElementById("email").value.trim(),plantLocation:document.getElementById("plant-location").value.trim(),category:document.getElementById("category").value,message:document.getElementById("message").value.trim()};}
 function enquiryText(d){return"Hello Vultrix Global,\n\nI would like to discuss a technical requirement.\n\nName: "+d.name+"\nCompany/Plant: "+(d.company||"Not specified")+"\nEmail: "+(d.email||"Not specified")+"\nPlant Location: "+(d.plantLocation||"Not specified")+"\nArea: "+d.category+"\n\nRequirement:\n"+d.message;}
-document.getElementById("enquiry").addEventListener("submit",function(e){e.preventDefault();if(!this.reportValidity())return;var d=enquiryData();location.href="mailto:info@vultrixglobal.com?subject="+encodeURIComponent("Vultrix technical enquiry — "+d.category)+"&body="+encodeURIComponent(enquiryText(d));});
+document.getElementById("enquiry").addEventListener("submit",function(e){e.preventDefault();if(!this.reportValidity())return;var d=enquiryData();if(window.vultrixTrackContact)window.vultrixTrackContact("email","enquiry_form");location.href="mailto:info@vultrixglobal.com?subject="+encodeURIComponent("Vultrix technical enquiry — "+d.category)+"&body="+encodeURIComponent(enquiryText(d));});
 
 
 
@@ -324,6 +327,7 @@ document.getElementById("wa-enquiry").addEventListener("click",function(){
  var d=enquiryData();
  var hasDetails=d.name || d.company || d.email || d.plantLocation || d.message;
  var message=hasDetails?enquiryText(d):"Hello Vultrix Global, I would like to discuss an industrial requirement.";
+ if(window.vultrixTrackContact)window.vultrixTrackContact("whatsapp","enquiry_form");
  window.open("https://wa.me/919920342119?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
 });
 document.querySelectorAll('a[data-service]').forEach(function(link){
@@ -335,4 +339,8 @@ document.querySelectorAll('a[data-service]').forEach(function(link){
   });
 });
 </script>
+<aside id="vg-cookie-banner" class="vg-cookie-banner" aria-labelledby="vg-cookie-title" hidden>
+<h2 id="vg-cookie-title">Your privacy choices</h2><p>With your permission, we use optional analytics cookies to understand visits and contact button clicks. The website and enquiry options work without analytics. You can change your choice at any time in the footer. <a href="/privacy.html">Privacy Policy</a></p>
+<div class="vg-cookie-actions"><button type="button" id="vg-cookie-reject">Reject analytics</button><button type="button" id="vg-cookie-accept">Accept analytics</button></div></aside>
+<script src="/analytics-consent.js" defer></script>
 </body></html>
