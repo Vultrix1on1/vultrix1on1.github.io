@@ -1,0 +1,7 @@
+.git/
+.github/
+tools/
+wrangler.jsonc
+.assetsignore
+README.md
+MEDIA_LICENSE_RECORD.md
